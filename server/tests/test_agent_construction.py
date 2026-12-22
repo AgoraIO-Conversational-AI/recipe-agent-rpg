@@ -1,7 +1,7 @@
 """Construction smoke: the real AgoraAgent is built and a session is created (SDK session faked).
 
 Closes the gap where the rest of the suite stubs the whole Agent (FakeAgent) and never
-exercises AgoraAgent construction — the exact path that agora-agents 2.3.x changed.
+exercises AgoraAgent construction — the path the V3 Platform API migration changed.
 """
 import asyncio
 import sys
