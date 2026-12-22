@@ -7,8 +7,9 @@ session lifecycle. It is the service the web client reaches through the Next.js
 ## What's different from the base quickstart
 
 The LLM stage uses the SDK's managed `OpenAI` vendor (keyless — Agora manages
-the OpenAI key) with `mcp_servers` pointing at the public `mcp/` game server and
-`enable_tools: true`. When the Dungeon Master LLM emits a tool call, Agora cloud
+the OpenAI key) on the V3 Platform API (`agora-agents==3.0.0b1`), with
+`llm.mcp_servers` pointing at the public `/mcp` game server. V3 needs no
+separate tool flag. When the Dungeon Master LLM emits a tool call, Agora cloud
 POSTs to `MCP_ENDPOINT` (streamable-http transport), receives the game result,
 and the DM narrates it. There is no `llm/` endpoint in this recipe. STT
 (Deepgram) and TTS (MiniMax) remain Agora-managed.
@@ -50,6 +51,11 @@ Optional:
 - `GET /get_config` — token + channel/UID config
 - `POST /startAgent` — start a Dungeon Master agent session
 - `POST /stopAgent` — stop an agent session
+
+`/get_config` returns a one-hour RTC + RTM client token (it cannot call the
+Conversational AI REST API). Channel names are limited to 64 UTF-8 bytes and
+UIDs to 2147483647. `/startAgent` still accepts a legacy
+`parameters.output_audio_codec` and ignores it; V3 has no such setting.
 
 The repo-root `bun run verify:local:fastapi` exercises these routes through the Next
 proxy using a fake agent (`scripts/run_fake_server.py`), so no live Agora

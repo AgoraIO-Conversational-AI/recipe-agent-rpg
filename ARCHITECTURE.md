@@ -16,7 +16,7 @@ Browser
 Next.js  (rewrites /api/* → AGENT_BACKEND_URL)
   ▼
 Agent backend (server/, :8000)
-  │  builds session with OpenAI(mcp_servers=[{endpoint: MCP_ENDPOINT}])
+  │  starts a V3 session: OpenAI(mcp_servers=[{name: rpg, endpoint: MCP_ENDPOINT}]) → llm.mcp_servers
   │  also mounts FastMCP at /mcp (same process, same port)
   ▼
 Agora ConvoAI Cloud

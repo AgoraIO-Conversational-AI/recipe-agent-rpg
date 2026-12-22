@@ -10,7 +10,11 @@ the FastMCP game server is mounted in-process inside the API server at `/mcp`
 
 - **`server/`** — Python FastAPI agent backend (:8000). Owns Agora token
   generation, the Dungeon Master agent session lifecycle, and the FastMCP game
-  server (mounted at `/mcp`). SDK: `agora-agents>=2.3.0` (`import agora_agent`).
+  server (mounted at `/mcp`). SDK: `agora-agents==3.0.0b1` (`import agora_agent`), which
+  calls the V3 Platform API (`https://agents.api.agora.io`). The V2 version
+  lives on the `v2` branch. The game server is sent as `llm.mcp_servers`; the
+  server name `rpg` must stay alphanumeric (`^[A-Za-z0-9]{1,48}$`), while tool
+  names such as `create_character` may keep underscores.
 - **`server/src/mcp_server.py`** — FastMCP wrapper exposing 6 game tools.
   Mounted in-process; Agora cloud calls it at `<public-url>/mcp`.
 - **`server/src/game.py`** — pure game engine (SQLite, no MCP dependency, fully

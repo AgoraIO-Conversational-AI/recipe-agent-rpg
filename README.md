@@ -16,6 +16,14 @@ needed, though you may supply your own). The FastMCP game server is mounted
 in-process — one backend, one port (**:8000**). The full pipeline runs locally
 with only Agora credentials and a public tunnel.
 
+The backend uses the V3 Platform API (`agora-agents==3.0.0b1`, `https://agents.api.agora.io`).
+The game server is attached as `llm.mcp_servers` (name `rpg`); V3 needs no
+separate tool flag. Agora loads the MCP tools about 2–3 s after the session
+starts.
+
+> Looking for the V2 engine version? See the `v2` branch, or run
+> `agora init --engine-version 2` with the Agora CLI.
+
 **Distinct from `recipe-agent-tool-calling`**: in that recipe tools run inside
 the `llm/` endpoint. Here Agora cloud orchestrates them on a **FastMCP server**
 mounted inside the API server — Agora cloud calls it directly at `MCP_ENDPOINT`
@@ -175,7 +183,8 @@ narrate. No chaining — one player utterance maps to at most one tool call.
 1. The browser calls `/api/get_config`; the backend mints an Agora token.
 2. The browser joins the RTC channel, then calls `/api/startAgent`; the backend
    starts an agent session using the managed `OpenAI` vendor with `mcp_servers`
-   pointing at the public `MCP_ENDPOINT` (`<tunnel>/mcp`) and `enable_tools: true`.
+   pointing at the public `MCP_ENDPOINT` (`<tunnel>/mcp`), sent as V3
+   `llm.mcp_servers`.
 3. The user speaks (e.g. "I want to be a warrior"). Agora runs STT (Deepgram)
    and sends the transcript to the managed Dungeon Master LLM.
 4. The DM decides to call `create_character("warrior")`. Agora cloud issues a
